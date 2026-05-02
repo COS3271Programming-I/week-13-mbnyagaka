@@ -1,0 +1,96 @@
+import java.util.Scanner;
+
+class Bicycle {        
+    // the Bicycle class has five fields
+    public int cadence, gear, speed;
+    String owner, type;
+
+    public Bicycle(int startCadence, int startSpeed, int startGear, String startType, String startOwner) {
+        this.gear = startGear;
+        this.cadence = startCadence;
+        this.speed = startSpeed;
+        this.type = startType;
+        this.owner = startOwner;
+    }
+
+    // method to print info
+    public String getInfo (){
+        String message;
+        message = this.owner + " owns this " + this.type + " bicycle.";
+        message += "\nCurrently we are in gear "+ this.gear + " and going " + this.speed + " MPH.";
+        message += "\nThe cadence is " + this.cadence + " RPM.";
+        return message;
+    }
+}
+
+public class ExampleBicycleHandler {
+    static Scanner userinput = new Scanner(System.in);
+
+    public static void main (String[] args)
+    {
+        // Get user input
+        System.out.println("Enter owner's name:");
+        String owner = userinput.nextLine();
+
+        System.out.println("Enter bicycle type (road, mountain, etc):");
+        String type = userinput.nextLine();
+
+        System.out.println("Enter gear:");
+        int gear = userinput.nextInt();
+
+        System.out.println("Enter speed (MPH):");
+        int speed = userinput.nextInt();
+
+        System.out.println("Enter cadence (RPM):");
+        int cadence = userinput.nextInt();
+
+        // Create Bicycle object
+        Bicycle myBike = new Bicycle(cadence, speed, gear, type, owner);
+
+        // Display info
+        System.out.println("\n--- Bicycle Information ---");
+        System.out.println(myBike.getInfo());
+
+        // Give suggestions based on cadence
+        System.out.println("\n--- Cadence Feedback ---");
+        if (cadence < 50) {
+            System.out.println("Your cadence is low. Try pedaling faster.");
+        } else if (cadence <= 90) {
+            System.out.println("Good cadence. Maintain this pace.");
+        } else {
+            System.out.println("High cadence! Great for cardio.");
+        }
+
+        // Speed feedback
+        System.out.println("\n--- Speed Feedback ---");
+        if (speed < 10) {
+            System.out.println("You are going slow. Increase speed for better workouts.");
+        } else if (speed <= 20) {
+            System.out.println("Moderate speed. Good for endurance rides.");
+        } else {
+            System.out.println("Fast speed! Stay safe.");
+        }
+
+        // Gear feedback
+        System.out.println("\n--- Gear Feedback ---");
+        if (gear <= 2) {
+            System.out.println("Low gear - good for hills.");
+        } else if (gear <= 5) {
+            System.out.println("Medium gear - balanced riding.");
+        } else {
+            System.out.println("High gear - best for flat roads and speed.");
+        }
+
+        // Workout suggestion
+        System.out.println("\n--- Suggested Exercise Plan ---");
+        if (cadence > 80 && speed > 15) {
+            System.out.println("Advanced rider: Try 45–60 minute rides.");
+        } else if (cadence > 60) {
+            System.out.println("Intermediate rider: Try 30–45 minute rides.");
+        } else {
+            System.out.println("Beginner: Start with 15–20 minute rides.");
+        }
+
+        System.out.println("\nThank you for using the Bicycle App!");
+    } 
+}
